@@ -2,6 +2,7 @@
 import { Head, Link, router } from '@inertiajs/vue3';
 import AppLayout from '@/layouts/AppLayout.vue';
 import type { Paginated, Personaje } from '@/types/personaje';
+import Pagination from '@/components/Pagination.vue';
 
 defineProps<{
     personajes: Paginated<Personaje>;
@@ -108,5 +109,6 @@ function eliminar(personaje: Personaje) {
                 </tbody>
             </table>
         </div>
+        <Pagination :links="personajes.links" />
     </AppLayout>
 </template>

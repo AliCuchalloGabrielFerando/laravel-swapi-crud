@@ -28,3 +28,13 @@ export interface Paginated<T> {
     last_page: number;
     total: number;
 }
+
+export type PersonajeFormData = {
+    nombre: string;
+    altura: number | null;
+    masa: number | null;
+    color_cabello: string;
+    color_ojos: string;
+    genero: Genero | '';
+    planeta_origen: string;
+};

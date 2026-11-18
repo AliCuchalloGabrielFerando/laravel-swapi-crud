@@ -3,8 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Enums\Genero;
+use App\Exceptions\SwapiException;
 use App\Http\Requests\PersonajeRequest;
 use App\Models\Personaje;
+use App\Services\SwapiService;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class PersonajeController extends Controller
@@ -70,5 +73,28 @@ class PersonajeController extends Controller
         $personaje->delete();
 
         return redirect()->back()->with('success', 'Personaje eliminado exitosamente.');
+    }
+
+    public function importar(Request $request, SwapiService $swapiService)
+    {
+        $validado = $request->validate(
+            ['swapi_id' => ['required', 'integer', 'between:1,83', 'unique:personajes,swapi_id']],
+            [
+                'swapi_id.required' => 'El ID de SWAPI es requerido.',
+                'swapi_id.integer' => 'El ID de SWAPI debe ser un número entero.',
+                'swapi_id.between' => 'El ID de SWAPI debe estar entre 1 y 83.',
+                'swapi_id.unique' => 'El ID de SWAPI ya ha sido importado previamente.',
+            ],
+        );
+
+        try {
+            $datosPersonaje = $swapiService->obtenerPersonaje($validado['swapi_id']);
+        } catch (SwapiException $e) {
+            return redirect()->back()->withErrors(['swapi_id' => $e->getMessage()]);
+        }
+
+        Personaje::create($datosPersonaje);
+
+        return redirect()->route('personajes.index')->with('success', "{$datosPersonaje['nombre']} importado exitosamente.");
     }
 }

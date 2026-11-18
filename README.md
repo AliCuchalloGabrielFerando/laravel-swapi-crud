@@ -103,6 +103,7 @@ Bonus:
 - Service Layer (`SwapiService`)
 - TypeScript en el frontend
 - Suite de tests con Pest: CRUD, validaciones, importación desde SWAPI simulada con `Http::fake()` y mapeo del enum
+- GitHub Actions: en cada push se ejecutan los tests, el linter, el formato y el chequeo de tipos
 
 Adicional:
 

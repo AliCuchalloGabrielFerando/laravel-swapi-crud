@@ -124,12 +124,12 @@ Adicional:
 - **Versión de Laravel:** la prueba indica "Laravel 10+". Se confirmó con la empresa que era válido usar la última versión (Laravel 13), que requiere PHP 8.3+.
 - **Creación del proyecto:** con `laravel new`, sin starter kit. Se eligió Vue como stack frontend, lo que preconfigura Inertia, Vue, Tailwind y TypeScript, sin autenticación ni código de ejemplo.
 - **Datos de SWAPI.** Algunos valores de la API requieren limpieza:
-  - `"unknown"`, `"n/a"` y `"none"` en altura, masa y colores se guardan como `null`.
-  - Masas con separador de miles (Jabba, ID 16: `"1,358"`) se limpian antes de convertir a entero.
-  - Si altura o masa superan los límites de validación (300 cm / 500 kg), se guardan como `null`, para que el registro siga siendo editable con las mismas reglas del formulario.
-  - Géneros fuera del mapeo (`hermaphrodite`, `none`) se guardan como `n/a`.
-  - El planeta de origen se obtiene con una segunda petición a la URL de `homeworld`. Si falla, el personaje se importa sin planeta.
-  - El ID 17 no existe en SWAPI (responde 404) y se informa al usuario.
+    - `"unknown"`, `"n/a"` y `"none"` en altura, masa y colores se guardan como `null`.
+    - Masas con separador de miles (Jabba, ID 16: `"1,358"`) se limpian antes de convertir a entero.
+    - Si altura o masa superan los límites de validación (300 cm / 500 kg), se guardan como `null`, para que el registro siga siendo editable con las mismas reglas del formulario.
+    - Géneros fuera del mapeo (`hermaphrodite`, `none`) se guardan como `n/a`.
+    - El planeta de origen se obtiene con una segunda petición a la URL de `homeworld`. Si falla, el personaje se importa sin planeta.
+    - El ID 17 no existe en SWAPI (responde 404) y se informa al usuario.
 
 ## Decisiones Técnicas
 
@@ -197,4 +197,4 @@ Un 8. Lo mejor fue implementar el servicio que pide los datos y los mapea.
 
 ### 9. Tiempo invertido
 
-4 horas. 
+4 horas.

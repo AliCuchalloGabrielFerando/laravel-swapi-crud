@@ -11,6 +11,7 @@ class SwapiService
 {
     const URL_BASE = 'https://swapi.py4e.com/api';
 
+    /** @return array<string, mixed> */
     public function obtenerPersonaje(int $swapiId): array
     {
         try {

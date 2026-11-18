@@ -7,15 +7,14 @@ use App\Exceptions\SwapiException;
 use App\Http\Requests\PersonajeRequest;
 use App\Models\Personaje;
 use App\Services\SwapiService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class PersonajeController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): Response
     {
         $personajes = Personaje::latest()->paginate(10);
 
@@ -24,30 +23,21 @@ class PersonajeController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function create(): Response
     {
         return Inertia::render('Personajes/Create', [
             'generos' => Genero::cases(),
         ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(PersonajeRequest $request)
+    public function store(PersonajeRequest $request): RedirectResponse
     {
         Personaje::create($request->validated());
 
         return redirect()->route('personajes.index')->with('success', 'Personaje creado exitosamente.');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Personaje $personaje)
+    public function edit(Personaje $personaje): Response
     {
         return Inertia::render('Personajes/Edit', [
             'personaje' => $personaje,
@@ -55,27 +45,21 @@ class PersonajeController extends Controller
         ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(PersonajeRequest $request, Personaje $personaje)
+    public function update(PersonajeRequest $request, Personaje $personaje): RedirectResponse
     {
         $personaje->update($request->validated());
 
         return redirect()->route('personajes.index')->with('success', 'Personaje actualizado exitosamente.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Personaje $personaje)
+    public function destroy(Personaje $personaje): RedirectResponse
     {
         $personaje->delete();
 
         return redirect()->back()->with('success', 'Personaje eliminado exitosamente.');
     }
 
-    public function importar(Request $request, SwapiService $swapiService)
+    public function importar(Request $request, SwapiService $swapiService): RedirectResponse
     {
         $validado = $request->validate(
             ['swapi_id' => ['required', 'integer', 'between:1,83', 'unique:personajes,swapi_id']],

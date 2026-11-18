@@ -1,12 +1,16 @@
 <script setup lang="ts">
+import { ref } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import AppLayout from '@/layouts/AppLayout.vue';
+import ImportModal from '@/components/ImportModal.vue';
 import type { Paginated, Personaje } from '@/types/personaje';
 import Pagination from '@/components/Pagination.vue';
 
 defineProps<{
     personajes: Paginated<Personaje>;
 }>();
+
+const mostrarModal = ref(false);
 
 function eliminar(personaje: Personaje) {
     if (confirm(`¿Eliminar a ${personaje.nombre}?`)) {
@@ -27,12 +31,21 @@ function eliminar(personaje: Personaje) {
             <h2 class="text-lg font-semibold">
                 Listado ({{ personajes.total }})
             </h2>
-            <Link
-                href="/personajes/crear"
-                class="rounded-md bg-blue-600 px-4 py-2 text-center text-white hover:bg-blue-700"
-            >
-                Crear nuevo
-            </Link>
+            <div class="flex gap-2">
+                <button
+                    type="button"
+                    class="rounded-md bg-yellow-500 px-4 py-2 font-medium text-gray-900 hover:bg-yellow-400"
+                    @click="mostrarModal = true"
+                >
+                    Importar desde SWAPI
+                </button>
+                <Link
+                    href="/personajes/crear"
+                    class="rounded-md bg-blue-600 px-4 py-2 text-center text-white hover:bg-blue-700"
+                >
+                    Crear nuevo
+                </Link>
+            </div>
         </div>
 
         <p
@@ -110,5 +123,6 @@ function eliminar(personaje: Personaje) {
             </table>
         </div>
         <Pagination :links="personajes.links" />
+        <ImportModal :abierto="mostrarModal" @cerrar="mostrarModal = false" />
     </AppLayout>
 </template>

@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Personaje;
 use App\Enums\Genero;
 use App\Http\Requests\PersonajeRequest;
+use App\Models\Personaje;
 use Inertia\Inertia;
 
 class PersonajeController extends Controller
@@ -15,6 +15,7 @@ class PersonajeController extends Controller
     public function index()
     {
         $personajes = Personaje::latest()->paginate(10);
+
         return Inertia::render('Personajes/Index', [
             'personajes' => $personajes,
         ]);
@@ -36,9 +37,9 @@ class PersonajeController extends Controller
     public function store(PersonajeRequest $request)
     {
         Personaje::create($request->validated());
+
         return redirect()->route('personajes.index')->with('success', 'Personaje creado exitosamente.');
     }
-
 
     /**
      * Show the form for editing the specified resource.
@@ -57,6 +58,7 @@ class PersonajeController extends Controller
     public function update(PersonajeRequest $request, Personaje $personaje)
     {
         $personaje->update($request->validated());
+
         return redirect()->route('personajes.index')->with('success', 'Personaje actualizado exitosamente.');
     }
 
@@ -66,6 +68,7 @@ class PersonajeController extends Controller
     public function destroy(Personaje $personaje)
     {
         $personaje->delete();
+
         return redirect()->back()->with('success', 'Personaje eliminado exitosamente.');
     }
 }

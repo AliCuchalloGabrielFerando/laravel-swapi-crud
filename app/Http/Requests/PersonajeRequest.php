@@ -2,10 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\Genero;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use App\Enums\Genero;
 
 class PersonajeRequest extends FormRequest
 {
@@ -28,12 +28,13 @@ class PersonajeRequest extends FormRequest
             'nombre' => ['required', 'string', 'min:3', 'max:100'],
             'altura' => ['nullable', 'integer', 'min:1', 'max:300'],
             'masa' => ['nullable', 'integer', 'min:1', 'max:500'],
-            'color_cabello' => ['nullable', 'string','max:100'],
-            'color_ojos' => ['nullable', 'string','max:100'],
-            'planeta_origen' => ['nullable', 'string','max:100'],
+            'color_cabello' => ['nullable', 'string', 'max:100'],
+            'color_ojos' => ['nullable', 'string', 'max:100'],
+            'planeta_origen' => ['nullable', 'string', 'max:100'],
             'genero' => ['required', Rule::enum(Genero::class)],
         ];
     }
+
     public function messages(): array
     {
         return [

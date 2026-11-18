@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Enums\Genero;
+use Database\Factories\PersonajeFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Enums\Genero;
 
 class Personaje extends Model
 {
-    /** @use HasFactory<\Database\Factories\PersonajeFactory> */
+    /** @use HasFactory<PersonajeFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -20,9 +21,9 @@ class Personaje extends Model
         'genero',
         'planeta_origen',
         'origen_swapi',
-        'swapi_id'
+        'swapi_id',
     ];
-    
+
     protected $casts = [
         'genero' => Genero::class,
         'origen_swapi' => 'boolean',
